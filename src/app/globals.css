@@ -1,27 +1,62 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --navy: #1a2332;
+    --navy-hover: #243044;
+    --accent: #4f8ef7;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --border: #e5e9f0;
+
+    --pending: #f59e0b;
+    --approved: #10b981;
+    --completed: #6b7280;
+    --urgent: #ef4444;
+    --stable: #10b981;
+    --monitoring: #f59e0b;
+    --critical: #ef4444;
+
+    --background: var(--bg);
+    --foreground: #1a2332;
+    --card: var(--surface);
+    --card-foreground: #1a2332;
+    --popover: var(--surface);
+    --popover-foreground: #1a2332;
+    --primary: var(--accent);
+    --primary-foreground: #ffffff;
+    --secondary: #eef2f8;
+    --secondary-foreground: #1a2332;
+    --muted: #eef2f8;
+    --muted-foreground: #64748b;
+    --accent-foreground: #ffffff;
+    --destructive: var(--urgent);
+    --input: var(--border);
+    --ring: var(--accent);
+    --radius: 0.625rem;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-foreground text-base antialiased;
+    font-size: 16px;
+    min-font-size: 16px;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
   }
 }
